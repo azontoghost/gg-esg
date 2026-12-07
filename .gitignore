@@ -1,0 +1,45 @@
+# Code-Only Git Push Policy & Local Environment Exclusions
+# Manuscripts, submission packets, generated outputs, raw/empirical data, and credentials
+/paper/
+/docs/
+/submission/
+/output/
+/data/
+*private*
+*confidential*
+*secret*
+
+*.pdf
+*.tex
+*.bib
+*.aux
+*.bbl
+*.blg
+*.out
+*.docx
+*.doc
+*.pptx
+*.xlsx
+.env*
+*.pem
+*.key
+
+# Generated binaries, media, and serialized data handoffs
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.parquet
+*.dta
+*.rds
+*.log
+
+# Local polyglot environments & caches
+.venv/
+.rlib/
+.statalib/
+__pycache__/
+.pytest_cache/
+*.pyc
+workbench/node_modules/
+workbench/dist/

@@ -1,0 +1,69 @@
+name: GG-ESG Quarterly Pipeline & Workbench CI
+
+on:
+  schedule:
+    # Quarterly refresh check on the 1st of Jan, Apr, Jul, Oct at 06:00 UTC
+    - cron: "0 6 1 1,4,7,10 *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-python-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pandas pyarrow pyyaml
+
+      - name: Compile-check Python pipeline scripts
+        run: |
+          python -m py_compile src/python/00_harvest_real_pilot.py \
+            src/python/01_link_climatetrace_gleif.py \
+            src/python/04_saydo_nlp_and_tailrisk.py \
+            src/python/05_export_workbench_json.py \
+            src/python/06_generate_figures.py \
+            src/python/plotting_style.py
+
+      - name: Verify code-only hygiene & banned branding compliance
+        run: python -m pytest -v tests/test_pipeline_invariants.py -k "test_no_design_system_branding_labels_anywhere"
+
+      - name: Run pipeline invariants when processed artifacts exist
+        run: |
+          if [ -f data/processed/gg_esg_final_panel.parquet ]; then
+            python -m pytest -v tests/test_pipeline_invariants.py
+          else
+            echo "Skipping data artifact assertions on clean source checkout (code-only policy)."
+          fi
+
+  verify-workbench-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: workbench/package-lock.json
+
+      - name: Install workbench dependencies
+        working-directory: workbench
+        run: npm ci
+
+      - name: Typecheck & build workbench
+        working-directory: workbench
+        run: |
+          npm run lint
+          npm run build

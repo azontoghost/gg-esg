@@ -1,0 +1,6 @@
+{
+  "name": "GG-ESG Workbench",
+  "description": "Open-access Global Ground-Truth ESG Databank, interactive five-framework econometric simulator, and reproducible Python + R + Stata pipeline explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

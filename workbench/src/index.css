@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Source Serif 4", Georgia, "DejaVu Serif", serif;
+  --font-serif: "Source Serif 4", Georgia, "DejaVu Serif", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #e8e3dc;
+    --bg-paper: #f3efe9;
+    --bg-inset: #dfd9d0;
+    --border-hairline: #cfc8bc;
+    --border-subtle: #dbd4c9;
+    --ink-primary: #141312;
+    --ink-secondary: #3f3b35;
+    --ink-muted: #676056;
+    --accent: #b91c1c;
+    --accent-hover: #991b1b;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #0f0f0f;
+    --bg-paper: #161618;
+    --bg-inset: #111113;
+    --border-hairline: #26262b;
+    --border-subtle: #1f1f24;
+    --ink-primary: #f2f1ed;
+    --ink-secondary: #c4c4cc;
+    --ink-muted: #8a8a95;
+    --accent: #dc2626;
+    --accent-hover: #ef4444;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display, .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision range sliders matching Editorial Cream & Charcoal Dark */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #cfc8bc;
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type="range"] {
+  background: #2c2c33;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #b91c1c;
+  border: 2px solid #f3efe9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.dark input[type="range"]::-webkit-slider-thumb {
+  background: #dc2626;
+  border-color: #161618;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #991b1b;
+}
+
+.dark input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ef4444;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #b91c1c;
+  border: 2px solid #f3efe9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.dark input[type="range"]::-moz-range-thumb {
+  background: #dc2626;
+  border-color: #161618;
+}
+
+/* Subtle archival scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #bfb7ab;
+  border-radius: 2px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2e2e35;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #968e82;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #464650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print-Ready 1-Page Executive ESG Audit Memo */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-memo-container {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
+

@@ -1,0 +1,708 @@
+Current ESG research is saturated with linear regressions of financial performance against noisy, self-reported ratings. To disrupt the field, a new model needs to solve ESG’s core structural flaws: **rater divergence**, **greenwashing**, **endogeneity**, and **static firm-level isolation**.
+
+Below are five frontier theoretical frameworks and modeling paradigms designed for high-impact publication, paired with a polyglot **Python + R + Stata** execution stack.
+
+---
+
+### 1. Biophysical "Ground-Truth" ESG & The Greenwashing Wedge
+
+**The Theoretical Gap:** Traditional "E" scores rely on corporate self-disclosures, creating severe measurement error and rater disagreement.
+**The Novel Theory:** Define a firm’s true environmental state as a latent biophysical variable observed via remote sensing, and formalize the **Greenwashing Wedge ($\Delta_{GW}$)**—the divergence between disclosed sustainability narratives and physically verified footprints.
+
+* **Mechanism:** Map firm-level physical assets (factories, mines, logistics hubs) to satellite telemetry (methane plumes, night-time light anomalies, thermal signatures, local water stress, and land-use change).
+* **Testable Hypothesis:** Markets misprice the Greenwashing Wedge until an exogenous regulatory or NGO audit shock forces convergence, triggering asymmetric downside tail risk.
+
+### 2. Supply-Chain ESG Contagion (Network Double Materiality)
+
+**The Theoretical Gap:** Standard models treat firms as independent observations, ignoring Scope 3 supply-chain dependencies and shared institutional ownership.
+**The Novel Theory:** Reframe ESG as a **directed, weighted network process**. A firm’s true ESG exposure is a function of its own operations plus the discounted, centrality-weighted ESG fragility of its Tier-1 to Tier-3 suppliers and customers.
+
+* **Mechanism:** Combine input-output supply-chain graphs with **Double Materiality**—modeling both *outside-in* (how climate/social shocks to suppliers hit firm cash flows) and *inside-out* (how a firm’s procurement policies propagate externalities upstream).
+* **Testable Hypothesis:** ESG shocks propagate non-linearly across network bottlenecks, creating systemic "ESG cascades" that traditional firm-level scores completely miss.
+
+### 3. State-Dependent Tail-Risk ESG (Convex Insurance Theory)
+
+**The Theoretical Gap:** Linear asset-pricing models (e.g., ESG-augmented Fama-French) yield mixed results because ESG does not generate constant linear alpha.
+**The Novel Theory:** Model ESG as a **state-dependent insurance contract** with convex payoffs. High-ESG firms may underperform slightly in tranquil regimes (paying the "compliance premium"), but outperform sharply during regime shifts—carbon-pricing announcements, extreme weather events, or supply-chain labor shocks.
+
+* **Mechanism:** Use Markov-switching or local-projection models conditioned on macro-climate and regulatory uncertainty indices.
+* **Testable Hypothesis:** ESG’s primary financial value is **tail-risk compression** (reducing left-tail VaR/ES during crises), not mean-return maximization.
+
+### 4. ESG-Adjusted Stochastic Frontier & Cost-of-Capital Feedback
+
+**The Theoretical Gap:** Standard panel regressions cannot separate whether good ESG drives profitability or whether profitable firms simply afford better ESG.
+**The Novel Theory:** Treat sustainability as a **joint production technology** using Stochastic Frontier Analysis (SFA). Firms produce both desirable output (revenue/value added) and undesirable output (emissions, labor turnover), subject to an endogenous cost-of-capital constraint (the "greenium" vs. transition risk premium).
+
+* **Mechanism:** Estimate firm-specific **Eco-Social Technical Efficiency** relative to an industry frontier, then model how crossing efficiency thresholds unlocks cheaper debt/equity financing.
+* **Testable Hypothesis:** Firms near the efficiency frontier experience a self-reinforcing "greenium" feedback loop, while laggards face a non-linear refinancing cliff.
+
+### 5. High-Frequency "Say-Do" Gap Theory (Dynamic NLP vs. CapEx)
+
+**The Theoretical Gap:** Annual ESG ratings lag corporate reality by 12–18 months.
+**The Novel Theory:** Construct a quarterly or monthly **Say-Do Index** measuring the gap between *rhetorical commitment* (earnings calls, 10-K/20-F filings, press releases) and *verifiable capital reallocation* (green CapEx, green patent filings, executive compensation ties, and regulatory fines).
+
+* **Mechanism:** Use domain-specific LLMs to extract forward-looking ESG commitment vectors and test whether they predict actual balance-sheet reallocation 4–8 quarters ahead.
+
+---
+
+### Polyglot Architecture: Python + R + Stata
+
+To make this reproducible and publication-ready, assign each language to its comparative advantage and link them via **Apache Parquet** files so data passes cleanly without serialization overhead.
+
+| Layer | Language | Core Responsibilities & Packages |
+| --- | --- | --- |
+| **1. Ingestion, NLP & ML** | **Python** | Satellite/geospatial extraction (`rasterio`, `geopandas`), LLM/NLP Say-Do scoring (`transformers`, `vLLM`), Graph Neural Networks (`PyTorch Geometric`), and Double Machine Learning (`econml`, `doubleml`). |
+| **2. Spatial, Network & Bayesian Inference** | **R** | Network/spatial econometrics (`igraph`, `spatialreg`, `fixest` with Conley SEs), Bayesian hierarchical uncertainty modeling (`brms`, `Stan`), regime-switching models, and publication-grade figures (`ggplot2`). |
+| **3. Causal Identification & Frontier Benchmarks** | **Stata** | High-dimensional fixed effects (`reghdfe`), staggered Difference-in-Differences (`csdid`, `did_imputation`), instrumental variables (`ivreghdfe`), and Stochastic Frontier benchmarks (`frontier`, `sfpanel`). |
+
+
+
+Building an open, reproducible **Global Ground-Truth ESG Databank (GG-ESG)** turns your theoretical framework into a flagship infrastructure contribution—publishable in venues like *Scientific Data*, *Nature Sustainability*, or *Earth System Science Data*—while eliminating reliance on expensive, opaque proprietary ratings (MSCI, Sustainalytics, LSEG).
+
+---
+
+### 1. The Four-Layer Global Data Architecture
+
+To support all five theories globally, structure the generator around four modular, open-access data layers linked by a unified corporate identifier.
+
+| Layer | Core Open-Source Datasets | Granularity | Target ESG Signal |
+| --- | --- | --- | --- |
+| **1. Corporate Spine** | **GLEIF** (LEI parent-child trees), **OpenCorporates**, **SEC EDGAR / ESEF**, **Yahoo/Stooq/WRDS-alt** | Firm-year & parent-subsidiary | Ultimate parent mapping, tickers, ISIN, NAICS/ISIC, financials |
+| **2. Biophysical "E"** | **Climate TRACE** (asset emissions), **Global Energy Monitor** (plants/mines), **Sentinel-5P** ($NO_2$, $CH_4$), **WRI Aqueduct**, **Global Forest Watch** | Asset-level polygon / 1–10 km grid | Verified emissions, water stress, deforestation, **Greenwashing Wedge** |
+| **3. Supply-Chain Network** | **GLORIA / EXIOBASE 3** (MRIO tables), **Open Supply Hub** (factory registries), **UN Comtrade** | Country-sector & facility-brand | Scope 3 upstream/downstream footprints & **network contagion weights** |
+| **4. "S", "G" & Say-Do NLP** | **GDELT** (global news/protests), **Violation Tracker / EU ETS**, **PatentsView / EPO**, **Annual Reports & Earnings Transcripts** | Event-day / firm-quarter | Labor/rights controversies, regulatory fines, green patents, **Say-Do Gap** |
+
+---
+
+### 2. The Core Technical Innovation: Entity-to-Pixel & Entity-to-Network Crosswalks
+
+The hardest problem in global ESG data generation is **linking physical reality to financial entities**. Your generator solves this through two automated crosswalks:
+
+1. **Probabilistic Entity Resolution (Asset $\rightarrow$ Ultimate Parent):**
+* Use Fellegi-Sunter probabilistic record linkage (`splink` in Python) to match facility names, addresses, and coordinates from **Climate TRACE**, **Global Energy Monitor**, and **Open Supply Hub** to **GLEIF Legal Entity Identifiers (LEI)**.
+* Traverse the GLEIF Level 2 ("Who Owns Whom") graph to roll up subsidiary-level biophysical footprints to the publicly traded ultimate parent, weighted by ownership share.
+
+
+2. **Spatial-to-Corporate Aggregation (Pixel $\rightarrow$ Firm):**
+* Extract satellite rasters (Sentinel-5P methane/NO2 plumes, MODIS/VIIRS thermal anomalies, WRI Aqueduct water stress) within buffered polygons around each mapped physical asset.
+* Aggregate to firm-quarter panels while retaining **within-firm spatial dispersion** (critical for measuring localized climate/social tail risk).
+
+
+
+---
+
+### 3. Polyglot Databank Generator Pipeline (Python + R + Stata)
+
+Design the generator as a deterministic, `Makefile`-orchestrated pipeline where **DuckDB + Apache Parquet** serve as the zero-copy data bus across languages.
+
+#### **Stage A: Ingestion, Geospatial & NLP (`Python`)**
+
+* **Async Harvesters:** Pull GLEIF dumps, Climate TRACE CSV/GeoJSONs, GDELT event tables, and SEC/ESEF filings into raw partitioned Parquet (`data/raw/`).
+* **Entity & Spatial Engine:** Run `splink` for LEI resolution and `geopandas` / `exactextract` for fast raster-to-asset extraction.
+* **Say-Do NLP Scorer:** Run an open-weight LLM (via `vLLM` or `transformers`) to extract structured commitment vectors (targets, CapEx pledges, timelines) from filings and compute quarterly **Say-Do Gaps**.
+* **Schema & Conservation Guards:** Enforce `pandera` schemas and `pytest` invariants (e.g., sum of subsidiary emissions equals parent Scope 1; no orphan LEIs; valid WGS84/EPSG:6933 coordinates).
+
+#### **Stage B: Network Math & Bayesian Imputation (`R`)**
+
+* **MRIO & Contagion Weights:** Invert global MRIO matrices (GLORIA/EXIOBASE) using sparse matrix algebra (`Matrix`) and compute supplier/customer eigenvector centrality (`igraph`) for Scope 3 contagion scores.
+* **Missing-Data & Uncertainty Modeling:** Global ESG data is heavily right-censored in emerging markets. Use hierarchical Bayesian models (`brms` / `Stan`) to impute missing firm-years with **explicit posterior uncertainty intervals**—turning missingness itself into a measurable risk feature rather than a silent drop.
+
+#### **Stage C: Econometric Standardization & Release (`Stata`)**
+
+* **Panel Harmonization:** Construct balanced and unbalanced research panels, apply industry-year fixed-effect demeanings, and winsorize extreme financial ratios.
+* **Composite Index Construction:** Estimate Stochastic Frontier Eco-Social Efficiency scores (`sfpanel`) and generate standardized **Greenwashing Wedge** and **Tail-Risk ESG** indices.
+* **Multi-Format Export:** Output clean, versioned release bundles (`.parquet`, `.dta`, `.csv.gz`) with automated codebook generation for instant adoption by finance, economics, and sustainability researchers.
+
+---
+
+### 4. Built-In Validation & Benchmarking
+
+To ensure the research community trusts your generated dataset over proprietary vendors, ship an automated **Validation Suite** with every release:
+
+* **Convergent & Divergent Validity:** Automated correlation matrices comparing your ground-truth biophysical scores against publicly available subsets of CDP, GRI, and SBTi disclosures to prove where self-reporting diverges from physical reality.
+* **Coverage & Bias Audit:** Automated breakdown of firm coverage by region (Global North vs. Global South), market cap decile, and sector so users can explicitly control for selection bias.
+* **Versioned Reproducibility:** Package the entire generator with a `Dockerfile`, `config/params.yaml`, and Zenodo/Harvard Dataverse DOI metadata so any researcher can regenerate the exact global panel for any year range.
+
+This starter script (`01_link_climatetrace_gleif.py`) uses **DuckDB** for fast SQL normalization and **Splink 4 (`DuckDBAPI`)** for unsupervised probabilistic record linkage (`link_only` mode). It links Climate TRACE asset owners to **GLEIF Level 1 LEIs**, resolves them to their **GLEIF Level 2** ultimate accounting consolidating parents (`IS_ULTIMATELY_CONSOLIDATED_BY`), and rolls up ownership-weighted emissions to a Parquet panel ready for R and Stata.
+
+### Prerequisites
+
+```bash
+pip install duckdb splink pyarrow
+
+```
+
+### Starter Script: `src/python/01_link_climatetrace_gleif.py`
+
+```python
+"""
+Link Climate TRACE asset-level emissions to GLEIF LEIs via Splink 4 + DuckDB,
+then roll up ownership-weighted emissions to Ultimate Parent companies.
+"""
+
+from pathlib import Path
+import duckdb
+import splink.comparison_library as cl
+from splink import DuckDBAPI, Linker, SettingsCreator, block_on
+
+# ---------------------------------------------------------------------------
+# 1. Paths & Parameters
+# ---------------------------------------------------------------------------
+RAW_DIR = Path("data/raw")
+OUT_DIR = Path("data/processed")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+CLIMATE_TRACE_ASSETS = RAW_DIR / "climatetrace_assets.parquet"
+CLIMATE_TRACE_EMISSIONS = RAW_DIR / "climatetrace_emissions.parquet"
+GLEIF_L1_LEI = RAW_DIR / "gleif_l1_golden_copy.parquet"
+GLEIF_L2_RR = RAW_DIR / "gleif_l2_rr.parquet"
+
+MATCH_PROB_THRESHOLD = 0.85
+
+# ---------------------------------------------------------------------------
+# 2. DuckDB Normalization (Corporate Name Cleaning & Country Harmonization)
+# ---------------------------------------------------------------------------
+con = duckdb.connect(database=":memory:")
+
+# Helper SQL macro to strip legal suffixes and punctuation for cleaner matching
+con.execute("""
+CREATE OR REPLACE MACRO clean_corp_name(s) AS (
+    TRIM(
+        REGEXP_REPLACE(
+            REGEXP_REPLACE(
+                UPPER(COALESCE(s, '')),
+                '[^A-Z0-9 ]', ' ', 'g'
+            ),
+            '\\b(INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|LLC|PLC|GMBH|AG|SA|NV|BV|SPA|SRL|PTE|PTY|HOLDINGS|GROUP)\\b',
+            '', 'g'
+        )
+    )
+);
+""")
+
+# Prepare Left Table: Unique Climate TRACE asset owners
+con.execute(f"""
+CREATE OR REPLACE TABLE ct_owners AS
+SELECT
+    ROW_NUMBER() OVER () AS unique_id,
+    owner_name_raw,
+    clean_corp_name(owner_name_raw) AS norm_name,
+    UPPER(TRIM(country_iso2)) AS country_iso2,
+    UPPER(TRIM(COALESCE(city, ''))) AS city
+FROM (
+    SELECT DISTINCT owner_name_raw, country_iso2, city
+    FROM read_parquet('{CLIMATE_TRACE_ASSETS}')
+    WHERE owner_name_raw IS NOT NULL
+);
+""")
+
+# Prepare Right Table: Active GLEIF Level 1 Legal Entities
+con.execute(f"""
+CREATE OR REPLACE TABLE gleif_entities AS
+SELECT
+    LEI AS unique_id,
+    "Entity.LegalName" AS legal_name_raw,
+    clean_corp_name("Entity.LegalName") AS norm_name,
+    UPPER(TRIM("Entity.LegalAddress.Country")) AS country_iso2,
+    UPPER(TRIM(COALESCE("Entity.LegalAddress.City", ''))) AS city
+FROM read_parquet('{GLEIF_L1_LEI}')
+WHERE "Entity.EntityStatus" = 'ACTIVE';
+""")
+
+# ---------------------------------------------------------------------------
+# 3. Probabilistic Entity Resolution with Splink 4 (DuckDB Backend)
+# ---------------------------------------------------------------------------
+db_api = DuckDBAPI(connection=con)
+
+ct_sdf = db_api.register(con.table("ct_owners"), dataset_display_name="climatetrace")
+gleif_sdf = db_api.register(con.table("gleif_entities"), dataset_display_name="gleif")
+
+settings = SettingsCreator(
+    link_type="link_only",
+    blocking_rules_to_generate_predictions=[
+        block_on("norm_name"),
+        block_on("country_iso2", "substr(norm_name, 1, 4)"),
+    ],
+    comparisons=[
+        cl.JaroWinklerAtThresholds("norm_name", [0.95, 0.88, 0.80]).configure(
+            term_frequency_adjustments=True
+        ),
+        cl.ExactMatch("country_iso2").configure(term_frequency_adjustments=True),
+        cl.JaroWinklerAtThresholds("city", [0.90]),
+    ],
+    retain_intermediate_calculation_columns=False,
+)
+
+linker = Linker([ct_sdf, gleif_sdf], settings, db_api=db_api)
+
+# Unsupervised parameter estimation
+deterministic_rules = [
+    "l.norm_name = r.norm_name AND l.country_iso2 = r.country_iso2",
+]
+linker.training.estimate_probability_two_random_records_match(
+    deterministic_rules, recall=0.7
+)
+linker.training.estimate_u_using_random_sampling(max_pairs=1e6, seed=42)
+linker.training.estimate_parameters_using_expectation_maximisation(
+    block_on("country_iso2", "substr(norm_name, 1, 4)")
+)
+
+# Predict matches above threshold and register result in DuckDB
+predictions = linker.inference.predict(threshold_match_probability=MATCH_PROB_THRESHOLD)
+con.register("splink_matches", predictions.as_duckdbpyrelation())
+
+# Keep only the highest-probability GLEIF LEI per Climate TRACE owner
+con.execute("""
+CREATE OR REPLACE TABLE owner_to_lei AS
+SELECT
+    unique_id_l AS ct_owner_id,
+    owner_name_raw_l AS owner_name_raw,
+    unique_id_r AS entity_lei,
+    legal_name_raw_r AS gleif_legal_name,
+    match_probability
+FROM splink_matches
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY unique_id_l
+    ORDER BY match_probability DESC
+) = 1;
+""")
+
+# ---------------------------------------------------------------------------
+# 4. GLEIF Level 2 Ultimate Parent Roll-Up
+# ---------------------------------------------------------------------------
+# Extract active ultimate consolidating parent relationships from GLEIF RR-CDF
+con.execute(f"""
+CREATE OR REPLACE TABLE gleif_ultimate_parent AS
+SELECT
+    "Relationship.StartNode.NodeID" AS child_lei,
+    "Relationship.EndNode.NodeID" AS ultimate_parent_lei
+FROM read_parquet('{GLEIF_L2_RR}')
+WHERE "Relationship.RelationshipType" = 'IS_ULTIMATELY_CONSOLIDATED_BY'
+  AND "Relationship.RelationshipStatus" = 'ACTIVE'
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY "Relationship.StartNode.NodeID"
+    ORDER BY "Registration.LastUpdateDate" DESC
+) = 1;
+""")
+
+# Map Assets -> Matched LEI -> Ultimate Parent LEI (fallback to self if standalone)
+con.execute(f"""
+CREATE OR REPLACE TABLE asset_parent_crosswalk AS
+SELECT
+    a.asset_id,
+    a.sector,
+    a.owner_name_raw,
+    COALESCE(a.ownership_share, 1.0) AS ownership_share,
+    m.entity_lei,
+    COALESCE(up.ultimate_parent_lei, m.entity_lei) AS ultimate_parent_lei,
+    m.match_probability,
+    CASE WHEN up.ultimate_parent_lei IS NOT NULL THEN TRUE ELSE FALSE END AS rolled_up_to_parent
+FROM read_parquet('{CLIMATE_TRACE_ASSETS}') a
+LEFT JOIN owner_to_lei m
+    ON a.owner_name_raw = m.owner_name_raw
+LEFT JOIN gleif_ultimate_parent up
+    ON m.entity_lei = up.child_lei;
+""")
+
+# ---------------------------------------------------------------------------
+# 5. Aggregate Ownership-Weighted Emissions & Export Parquet Handoffs
+# ---------------------------------------------------------------------------
+con.execute(f"""
+COPY (
+    SELECT
+        c.ultimate_parent_lei,
+        p."Entity.LegalName" AS ultimate_parent_name,
+        p."Entity.LegalAddress.Country" AS parent_country_iso2,
+        c.sector,
+        e.year,
+        COUNT(DISTINCT c.asset_id) AS n_assets,
+        AVG(c.match_probability) AS avg_match_prob,
+        SUM(e.co2e_100yr * c.ownership_share) AS verified_co2e_100yr_tonnes
+    FROM asset_parent_crosswalk c
+    INNER JOIN read_parquet('{CLIMATE_TRACE_EMISSIONS}') e
+        ON c.asset_id = e.asset_id
+    LEFT JOIN read_parquet('{GLEIF_L1_LEI}') p
+        ON c.ultimate_parent_lei = p.LEI
+    WHERE c.ultimate_parent_lei IS NOT NULL
+    GROUP BY 1, 2, 3, 4, 5
+) TO '{OUT_DIR / "parent_verified_emissions.parquet"}' (FORMAT PARQUET);
+""")
+
+con.execute(f"""
+COPY asset_parent_crosswalk
+TO '{OUT_DIR / "asset_parent_crosswalk.parquet"}' (FORMAT PARQUET);
+""")
+
+print("Done. Exported parent_verified_emissions.parquet and asset_parent_crosswalk.parquet")
+
+```
+
+---
+
+### Key Design Notes
+
+* **Zero-Copy DuckDB + Splink Integration:** Passing the active `DuckDBAPI(connection=con)` directly into `Linker` avoids copying large GLEIF tables (2.5M+ rows) into pandas memory.
+* **Explicit Uncertainty Retention:** Keeping `avg_match_prob` in the output Parquet lets your downstream R (`brms`) and Stata (`reghdfe`) scripts weight observations by linkage confidence or run sensitivity checks at `0.85` vs. `0.95` thresholds.
+* **Standalone Fallback:** If a matched entity has no `IS_ULTIMATELY_CONSOLIDATED_BY` record in GLEIF Level 2, `COALESCE(up.ultimate_parent_lei, m.entity_lei)` treats the entity as its own ultimate parent while flagging `rolled_up_to_parent = FALSE` so you can audit reporting exceptions.
+
+
+This next-stage R script (`src/r/02_mrio_contagion_bayesian_imputation.R`) reads `parent_verified_emissions.parquet` from the Python Splink stage, computes **MRIO Scope 3 supply-chain contagion weights** via sparse Leontief inversion (`Matrix`) and graph centrality (`igraph`), and runs **hierarchical Bayesian imputation** (`brms`) that preserves explicit posterior uncertainty for downstream Stata econometrics.
+
+### Prerequisites
+
+```r
+install.packages(c("arrow", "dplyr", "tidyr", "Matrix", "igraph", "brms"))
+# Recommended for faster MCMC sampling:
+# install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
+
+```
+
+### Starter Script: `src/r/02_mrio_contagion_bayesian_imputation.R`
+
+```r
+# =============================================================================
+# Stage 2 (R): MRIO Scope 3 Contagion Weights + Hierarchical Bayesian Imputation
+# Input:  data/processed/parent_verified_emissions.parquet
+#         data/raw/mrio_A_matrix.rds         (sparse technical coeff matrix A)
+#         data/raw/mrio_emission_factors.parquet (direct GHG intensity vector f)
+#         data/raw/firm_financials_panel.parquet (revenue, assets, country, sector)
+# Output: data/processed/esg_panel_imputed.parquet
+# =============================================================================
+
+suppressPackageStartupMessages({
+  library(arrow)
+  library(dplyr)
+  library(tidyr)
+  library(Matrix)
+  library(igraph)
+  library(brms)
+})
+
+# -----------------------------------------------------------------------------
+# 1. Load Python Handoff & Supporting Tables
+# -----------------------------------------------------------------------------
+verified_df <- read_parquet("data/processed/parent_verified_emissions.parquet")
+fin_df      <- read_parquet("data/raw/firm_financials_panel.parquet")
+mrio_ef     <- read_parquet("data/raw/mrio_emission_factors.parquet")
+A_mat       <- readRDS("data/raw/mrio_A_matrix.rds") # Sparse dgCMatrix (N x N)
+
+# -----------------------------------------------------------------------------
+# 2. Compute MRIO Scope 3 Multipliers & Supply-Chain Contagion Weights
+#    Works identically for GLORIA (164 regions x 97 sectors) or EXIOBASE 3
+#    (49 regions x 200 products) once formatted as sparse matrix A.
+# -----------------------------------------------------------------------------
+n_nodes <- nrow(A_mat)
+I_mat   <- Diagonal(n_nodes)
+
+# Solve Leontief Inverse L = (I - A)^(-1) via sparse LU decomposition
+# Upstream indirect multiplier matrix M_up = L - I (excludes Scope 1 direct)
+L_mat   <- solve(I_mat - A_mat)
+M_up    <- L_mat - I_mat
+
+# Direct emission intensity vector f (tCO2e per thousand USD / EUR output)
+f_vec <- mrio_ef$direct_co2e_intensity
+
+# Total upstream Scope 3 emission intensity per country-sector node: e_s3 = f' * (L - I)
+scope3_intensity <- as.numeric(crossprod(f_vec, M_up))
+
+# Build directed weighted supply-chain graph from upstream emission flows:
+# Weight(i -> j) = f_i * M_up[i, j] (emissions embodied from supplier i into buyer j)
+E_flow <- Diagonal(x = f_vec) %*% M_up
+# Prune negligible edges (< 1e-6) to keep graph sparse and fast
+E_flow[E_flow < 1e-6] <- 0
+E_flow <- drop0(E_flow)
+
+g_supply <- graph_from_adjacency_matrix(
+  E_flow,
+  mode = "directed",
+  weighted = TRUE,
+  diag = FALSE
+)
+
+# Eigenvector / PageRank centrality captures systemic contagion vulnerability:
+# high score = sector sits downstream of high-emitting bottleneck suppliers
+contagion_centrality <- page_rank(g_supply, directed = TRUE, weights = E(g_supply)$weight)$vector
+
+mrio_node_scores <- mrio_ef %>%
+  mutate(
+    scope3_upstream_intensity = scope3_intensity,
+    contagion_weight          = as.numeric(contagion_centrality)
+  ) %>%
+  select(country_iso2, mrio_sector, scope3_upstream_intensity, contagion_weight)
+
+# -----------------------------------------------------------------------------
+# 3. Build Master Firm-Year Panel (Exposing Missingness Explicitly)
+# -----------------------------------------------------------------------------
+panel_df <- fin_df %>%
+  left_join(
+    verified_df,
+    by = c("ultimate_parent_lei", "year", "sector")
+  ) %>%
+  left_join(
+    mrio_node_scores,
+    by = c("parent_country_iso2" = "country_iso2", "mrio_sector" = "mrio_sector")
+  ) %>%
+  mutate(
+    # Log-transform positive emissions and financials; keep NA where unobserved
+    log_verified_co2e = if_else(
+      !is.na(verified_co2e_100yr_tonnes) & verified_co2e_100yr_tonnes > 0,
+      log(verified_co2e_100yr_tonnes),
+      NA_real_
+    ),
+    log_revenue       = log1p(pmax(revenue_usd, 0)),
+    log_assets        = log1p(pmax(total_assets_usd, 0)),
+    # Estimate baseline Scope 3 exposure = Revenue * MRIO upstream intensity
+    est_scope3_co2e   = revenue_usd * scope3_upstream_intensity,
+    # Weight observed emissions by Splink linkage confidence (default 1.0 if NA)
+    link_weight       = coalesce(avg_match_prob, 1.0),
+    is_imputed        = is.na(log_verified_co2e)
+  )
+
+# -----------------------------------------------------------------------------
+# 4. Hierarchical Bayesian Imputation with brms (Full Joint Posterior)
+#    Partial pooling across sector and country shrinks sparse emerging-market
+#    firms toward their sector-region hierarchy while quantifying uncertainty.
+# -----------------------------------------------------------------------------
+# Use mi() syntax to treat missing log_verified_co2e as parameters estimated
+# jointly with the hierarchical model.
+bform <- bf(
+  log_verified_co2e | mi() ~
+    log_revenue + log_assets + scale(contagion_weight) + factor(year) +
+    (1 + log_revenue | mrio_sector) +
+    (1 | parent_country_iso2) +
+    (1 | ultimate_parent_lei)
+)
+
+priors <- c(
+  prior(normal(0, 2), class = "b"),
+  prior(exponential(1), class = "sd"),
+  prior(exponential(1), class = "sigma")
+)
+
+# Fit model (switch backend = "rstan" if cmdstanr is not installed)
+fit_imp <- brm(
+  formula = bform,
+  data    = panel_df,
+  family  = student(), # Heavy-tailed Student-t protects against outlier assets
+  prior   = priors,
+  chains  = 4,
+  cores   = 4,
+  iter    = 2000,
+  warmup  = 1000,
+  seed    = 42,
+  backend = "cmdstanr",
+  control = list(adapt_delta = 0.92)
+)
+
+# -----------------------------------------------------------------------------
+# 5. Extract Posterior Predictive Means & Uncertainty Intervals
+# -----------------------------------------------------------------------------
+# posterior_predict() generates full predictive draws for every firm-year
+pp_draws <- posterior_predict(fit_imp, ndraws = 1000)
+
+panel_imputed <- panel_df %>%
+  mutate(
+    # Keep ground-truth where observed; fill posterior mean where missing
+    log_co2e_final = if_else(
+      is_imputed,
+      colMeans(pp_draws),
+      log_verified_co2e
+    ),
+    # Posterior SD = 0 for observed satellite/asset data; > 0 for imputed rows
+    log_co2e_post_sd = if_else(
+      is_imputed,
+      apply(pp_draws, 2, sd),
+      0.0
+    ),
+    # Contagion-adjusted total carbon exposure (Scope 1 + Scope 3 weighted)
+    contagion_adjusted_co2e = exp(log_co2e_final) + (est_scope3_co2e * contagion_weight)
+  )
+
+# -----------------------------------------------------------------------------
+# 6. Export Parquet Handoff for Stage 3 (Stata Econometrics & Frontier Models)
+# -----------------------------------------------------------------------------
+write_parquet(panel_imputed, "data/processed/esg_panel_imputed.parquet")
+message("Done. Exported data/processed/esg_panel_imputed.parquet")
+
+```
+
+---
+
+### Key Design Notes
+
+* **Sparse MRIO Inversion:** Both **GLORIA** (164 regions $\times$ 97 sectors) and **EXIOBASE 3** (49 regions $\times$ 200 products) produce large technical coefficient matrices ($A$). Using `Matrix::solve(I - A)` on a `dgCMatrix` avoids dense memory blowups while isolating pure upstream Scope 3 flows ($L - I$).
+* **Student-$t$ Likelihood for Bayesian Imputation:** Corporate emissions panels contain extreme heavy-asset outliers (smelters, coal plants). Using `family = student()` prevents a few mega-emitters from distorting the imputed means for smaller firms.
+* **Uncertainty as a First-Class Feature:** Exporting `log_co2e_post_sd` and `is_imputed` to Parquet lets your downstream Stata (`reghdfe` / `sfpanel`) models explicitly test whether **data opacity itself** carries a cost-of-capital penalty.
+
+
+This Stage 3 Stata script (`src/stata/03_esg_wedge_and_frontier.do`) ingests `esg_panel_imputed.parquet` via Stata's native Python bridge, constructs and estimates the **Greenwashing Wedge ($\Delta_{GW}$)** using `reghdfe` with high-dimensional fixed effects and Splink linkage weights, and estimates **Eco-Social Technical Efficiency** using `sfpanel`.
+
+### Prerequisites
+
+```stata
+ssc install reghdfe, replace
+ssc install ftools, replace
+ssc install sfpanel, replace
+ssc install winsor2, replace
+ssc install estout, replace
+
+```
+
+### Starter Script: `src/stata/03_esg_wedge_and_frontier.do`
+
+```stata
+* ==============================================================================
+* Stage 3 (Stata): Greenwashing Wedge (reghdfe) & Eco-Social Frontier (sfpanel)
+* Input:  data/processed/esg_panel_imputed.parquet
+* Output: output/tables/table_gw_wedge.tex
+*         output/tables/table_sfpanel_frontier.tex
+*         data/processed/gg_esg_final_panel.dta
+*         data/processed/gg_esg_final_panel.parquet
+* ==============================================================================
+
+clear all
+set more off
+set matsize 11000
+cap mkdir "output"
+cap mkdir "output/tables"
+
+* ------------------------------------------------------------------------------
+* 1. Import Parquet Handoff via Stata Native Python Bridge (Stata 16+)
+* ------------------------------------------------------------------------------
+tempfile panel_dta
+
+python:
+import pandas as pd
+df = pd.read_parquet("data/processed/esg_panel_imputed.parquet")
+# Ensure boolean columns convert cleanly to Stata numeric indicators (0/1)
+for col in df.select_dtypes(include=["bool"]).columns:
+    df[col] = df[col].astype("int8")
+df.to_stata(r"`panel_dta'", write_index=False, version=118)
+end
+
+use "`panel_dta'", clear
+
+* ------------------------------------------------------------------------------
+* 2. Panel Setup, Winsorization & Core Variable Construction
+* ------------------------------------------------------------------------------
+encode ultimate_parent_lei, gen(firm_id)
+encode mrio_sector, gen(sector_id)
+encode parent_country_iso2, gen(country_id)
+
+xtset firm_id year
+
+* Winsorize continuous financial & risk variables at 1% / 99%
+* Assumes fin_df merged in Stage 2 includes: cost_of_debt, tail_risk_var,
+* disclosed_e_score, log_employees, and reg_shock_dummy (exogenous audit/policy shock)
+winsor2 cost_of_debt tail_risk_var log_revenue log_assets log_employees, ///
+    cuts(1 99) replace
+
+* Construct Biophysical Carbon Intensity (tonnes CO2e per USD revenue)
+gen double bio_carbon_intensity = exp(log_co2e_final) / (exp(log_revenue) + 1)
+gen double log_bio_intensity    = ln(bio_carbon_intensity + 1e-6)
+
+* Standardize within sector-year to compute the Greenwashing Wedge (Delta_GW):
+* Positive gw_wedge = firm claims high E-score relative to its physical footprint
+bysort sector_id year: egen z_disclosed_e = std(disclosed_e_score)
+bysort sector_id year: egen z_bio_dirty   = std(log_bio_intensity)
+gen double z_bio_clean = -z_bio_dirty
+gen double gw_wedge    = z_disclosed_e - z_bio_clean
+
+* Explicit data opacity metric from R's brms posterior SD
+gen double data_opacity = log_co2e_post_sd
+
+label var gw_wedge                "Greenwashing Wedge ($\Delta_{GW}$)"
+label var data_opacity            "Bayesian Emissions Opacity ($\sigma_{post}$)"
+label var contagion_weight        "MRIO Supply-Chain Contagion"
+label var contagion_adjusted_co2e "Contagion-Adjusted CO2e"
+label var is_imputed              "Imputed Emissions Indicator"
+
+* ------------------------------------------------------------------------------
+* 3. Greenwashing Wedge & Cost-of-Capital / Tail-Risk Regressions (reghdfe)
+*    Weighted by Splink linkage confidence (link_weight)
+*    Absorbs Firm, Sector x Year, and Country x Year fixed effects
+* ------------------------------------------------------------------------------
+eststo clear
+
+* Model 1: Baseline Cost of Debt vs. Greenwashing Wedge & Data Opacity
+eststo m1_cod: reghdfe cost_of_debt ///
+    gw_wedge data_opacity contagion_weight ///
+    log_revenue log_assets i.is_imputed [aw=link_weight], ///
+    absorb(firm_id sector_id#year country_id#year) ///
+    vce(cluster firm_id)
+
+* Model 2: Asymmetric Downside Tail-Risk (VaR/ES) during Regulatory/Audit Shocks
+eststo m2_tail: reghdfe tail_risk_var ///
+    c.gw_wedge##i.reg_shock_dummy ///
+    c.data_opacity##i.reg_shock_dummy ///
+    contagion_weight log_revenue log_assets i.is_imputed [aw=link_weight], ///
+    absorb(firm_id sector_id#year country_id#year) ///
+    vce(cluster firm_id)
+
+* Model 3: High-Confidence Subsample Robustness (Splink match prob >= 0.95)
+eststo m3_strict: reghdfe cost_of_debt ///
+    gw_wedge data_opacity contagion_weight ///
+    log_revenue log_assets if link_weight >= 0.95, ///
+    absorb(firm_id sector_id#year country_id#year) ///
+    vce(cluster firm_id)
+
+esttab m1_cod m2_tail m3_strict using "output/tables/table_gw_wedge.tex", ///
+    replace booktabs label se star(* 0.10 ** 0.05 *** 0.01) ///
+    keep(gw_wedge data_opacity contagion_weight 1.reg_shock_dummy#c.gw_wedge) ///
+    stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adjusted $R^2$")) ///
+    title("Greenwashing Wedge, Data Opacity, and Financial Risk")
+
+* ------------------------------------------------------------------------------
+* 4. Eco-Social Technical Efficiency via Stochastic Frontier Analysis (sfpanel)
+*    Production frontier: Desirable output (log_revenue) as a function of
+*    capital (log_assets), labor (log_employees), and undesirable carbon input
+*    (log_co2e_final). Inefficiency mean driven by gw_wedge & contagion.
+* ------------------------------------------------------------------------------
+eststo clear
+
+* Battese & Coelli (1995) time-varying inefficiency model with determinants
+eststo sf_bc95: sfpanel log_revenue log_assets log_employees log_co2e_final i.year, ///
+    model(bc95) ///
+    emean(gw_wedge contagion_weight data_opacity, noconstant) ///
+    distribution(tnormal) ///
+    vce(cluster firm_id)
+
+* Predict firm-year Eco-Social Technical Efficiency score in (0, 1]
+predict double eco_tech_eff, bc
+label var eco_tech_eff "Eco-Social Technical Efficiency (BC95)"
+
+* Test Non-Linear "Greenium" Feedback: Does crossing the top efficiency quartile
+* compress Cost of Debt?
+xtile eff_quartile = eco_tech_eff, nq(4)
+eststo m4_greenium: reghdfe cost_of_debt ///
+    ib1.eff_quartile gw_wedge contagion_weight log_assets [aw=link_weight], ///
+    absorb(firm_id sector_id#year country_id#year) ///
+    vce(cluster firm_id)
+
+esttab sf_bc95 m4_greenium using "output/tables/table_sfpanel_frontier.tex", ///
+    replace booktabs label se star(* 0.10 ** 0.05 *** 0.01) ///
+    title("Eco-Social Stochastic Frontier and Greenium Feedback")
+
+* ------------------------------------------------------------------------------
+* 5. Export Harmonized Final Panel (.dta and .parquet)
+* ------------------------------------------------------------------------------
+compress
+save "data/processed/gg_esg_final_panel.dta", replace
+
+python:
+import pandas as pd
+df_out = pd.read_stata("data/processed/gg_esg_final_panel.dta")
+df_out.to_parquet("data/processed/gg_esg_final_panel.parquet", index=False)
+end
+
+di as result "Done. Exported tables and gg_esg_final_panel (.dta & .parquet)."
+
+```
+
+---
+
+### Key Design Notes
+
+* **Cross-Platform Parquet Loading:** Using Stata's built-in `python:` block with `pandas` avoids OS-specific compiled plugin failures while preserving 64-bit float precision (`version=118`).
+* **Sector-Year Standardized Wedge:** Computing `gw_wedge` within `sector_id year` removes mechanical industry bias (e.g., software vs. cement) so the estimator isolates *relative* greenwashing among direct peers.
+* **Inefficiency Determinants (`emean`):** Modeling `gw_wedge`, `contagion_weight`, and `data_opacity` directly inside the `sfpanel` inefficiency term tests whether greenwashing and supply-chain fragility actively pull firms away from the eco-social production frontier.

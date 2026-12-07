@@ -1,0 +1,213 @@
+# GG-ESG Scaled Empirical Configuration (96 Global Corporations, 6-Region x 8-Sector MRIO)
+project:
+  name: "Global Ground-Truth ESG Databank (GG-ESG)"
+  version: "2.0.0-one-earth"
+  author: "Samuel Asumadu Sarkodie"
+  role: "Corresponding Author"
+  affiliation: "Independent Researcher"
+  email: "asumadusarkodiesamuel@yahoo.com"
+  orcid: "https://orcid.org/0000-0001-5035-5983"
+
+pipeline:
+  year_start: 2019
+  year_end: 2024
+  match_prob_threshold: 0.85
+  strict_match_prob_threshold: 0.95
+  mrio_prune_threshold: 1.0e-6
+  brms_chains: 4
+  brms_iter: 4000
+  brms_warmup: 2000
+  brms_adapt_delta: 0.92
+  student_t_nu: 5.0
+  winsor_lower_pct: 1.0
+  winsor_upper_pct: 99.0
+  random_seed: 42
+
+macro_regions:
+  - code: "NA"
+    name: "North America"
+    intensity_mult: 0.92
+    countries: ["US", "CA"]
+  - code: "EU_UK"
+    name: "Europe & UK"
+    intensity_mult: 0.78
+    countries: ["DE", "FR", "GB", "ES", "IT", "NL", "LU", "CH", "IE", "NO", "SE", "DK"]
+  - code: "DEV_APAC"
+    name: "Developed Asia-Pacific"
+    intensity_mult: 0.88
+    countries: ["JP", "KR", "AU"]
+  - code: "CHN"
+    name: "China"
+    intensity_mult: 1.24
+    countries: ["CN", "HK"]
+  - code: "IND_SA"
+    name: "South Asia"
+    intensity_mult: 1.32
+    countries: ["IN"]
+  - code: "ROW_GS"
+    name: "Latin America, Africa & Middle East"
+    intensity_mult: 1.15
+    countries: ["BR", "MX", "ZA", "SA", "ID"]
+
+sectors:
+  - id: "power"
+    code: "D35"
+    name: "Power Generation & Utilities"
+    short_name: "Power"
+    direct_co2e_intensity: 1.85
+    climatetrace_sectors: ["electricity-generation"]
+  - id: "metals"
+    code: "C24"
+    name: "Basic Metals & Steel"
+    short_name: "Metals"
+    direct_co2e_intensity: 1.42
+    climatetrace_sectors: ["steel", "aluminum", "iron-and-steel"]
+  - id: "cement"
+    code: "C23"
+    name: "Cement & Non-Metallic Minerals"
+    short_name: "Cement"
+    direct_co2e_intensity: 1.64
+    climatetrace_sectors: ["cement"]
+  - id: "oilgas"
+    code: "B06"
+    name: "Oil, Gas & Refining"
+    short_name: "Oil & Gas"
+    direct_co2e_intensity: 1.28
+    climatetrace_sectors: ["oil-and-gas-production", "oil-and-gas-refining", "oil-and-gas-transport"]
+  - id: "chem"
+    code: "C20"
+    name: "Chemicals & Fertilizers"
+    short_name: "Chemicals"
+    direct_co2e_intensity: 0.94
+    climatetrace_sectors: ["petrochemical-steam-cracking", "chemicals"]
+  - id: "auto"
+    code: "C29"
+    name: "Automotive & Heavy Machinery"
+    short_name: "Auto & Mach"
+    direct_co2e_intensity: 0.24
+    climatetrace_sectors: ["other-manufacturing"]
+  - id: "logistics"
+    code: "H50"
+    name: "Maritime, Aviation & Logistics"
+    short_name: "Logistics"
+    direct_co2e_intensity: 0.88
+    climatetrace_sectors: ["domestic-shipping", "international-shipping", "domestic-aviation", "international-aviation"]
+  - id: "tech"
+    code: "C26"
+    name: "Electronics & Cloud Infrastructure"
+    short_name: "Electronics"
+    direct_co2e_intensity: 0.14
+    climatetrace_sectors: ["other-manufacturing"]
+
+pilot_firms:
+  # ==================== Sector 0: Power Generation & Utilities (D35) ====================
+  - {name: "NextEra Energy, Inc.", gleif_query: "NextEra Energy", ticker: "NEE", cik: "0000753308", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "RWE Aktiengesellschaft", gleif_query: "RWE Aktiengesellschaft", ticker: "RWE.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Iberdrola, S.A.", gleif_query: "Iberdrola", ticker: "IBE.MC", cik: null, country_iso2: "ES", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "The Southern Company", gleif_query: "The Southern Company", ticker: "SO", cik: "0000092122", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Enel S.p.A.", gleif_query: "ENEL S.P.A.", ticker: "ENEL.MI", cik: null, country_iso2: "IT", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Duke Energy Corporation", gleif_query: "Duke Energy Corporation", ticker: "DUK", cik: "0001326160", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: false}
+  - {name: "ENGIE", gleif_query: "ENGIE", ticker: "ENGI.PA", cik: null, country_iso2: "FR", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Orsted A/S", gleif_query: "Orsted A/S", ticker: "ORSTED.CO", cik: null, country_iso2: "DK", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: true, sbti_validated: true}
+  - {name: "NTPC Limited", gleif_query: "NTPC Limited", ticker: "NTPC.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: false, sbti_validated: false}
+  - {name: "CPFL Energia S.A.", gleif_query: "CPFL Energia", ticker: "CPFE3.SA", cik: null, country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Power Grid Corporation of India Limited", gleif_query: "Power Grid Corporation of India", ticker: "POWERGRID.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: false, sbti_validated: false}
+  - {name: "China Resources Power Holdings Company Limited", gleif_query: "China Resources Power", ticker: "0836.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Power Generation & Utilities", mrio_sector_idx: 0, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 1: Basic Metals & Steel (C24) ====================
+  - {name: "ArcelorMittal S.A.", gleif_query: "ArcelorMittal", ticker: "MT", cik: "0001243429", country_iso2: "LU", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Nucor Corporation", gleif_query: "Nucor Corporation", ticker: "NUE", cik: "0000073309", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Nippon Steel Corporation", gleif_query: "Nippon Steel Corporation", ticker: "5401.T", cik: null, country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Rio Tinto plc", gleif_query: "Rio Tinto plc", ticker: "RIO", cik: "0000863064", country_iso2: "GB", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: false}
+  - {name: "BHP Group Limited", gleif_query: "BHP Group Limited", ticker: "BHP", cik: "0000811809", country_iso2: "AU", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+  - {name: "POSCO Holdings Inc.", gleif_query: "POSCO Holdings", ticker: "PKX", cik: "0000889132", country_iso2: "KR", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Steel Dynamics, Inc.", gleif_query: "Steel Dynamics", ticker: "STLD", cik: "0001022671", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+  - {name: "thyssenkrupp AG", gleif_query: "thyssenkrupp AG", ticker: "TKA.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Tata Steel Limited", gleif_query: "Tata Steel Limited", ticker: "TATASTEEL.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Vale S.A.", gleif_query: "Vale S.A.", ticker: "VALE", cik: "0000917851", country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Hindalco Industries Limited", gleif_query: "Hindalco Industries", ticker: "HINDALCO.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Gerdau S.A.", gleif_query: "Gerdau S.A.", ticker: "GGB", cik: "0001073404", country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Basic Metals & Steel", mrio_sector_idx: 1, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 2: Cement & Non-Metallic Minerals (C23) ====================
+  - {name: "Holcim Ltd", gleif_query: "Holcim Ltd", ticker: "HOLN.SW", cik: null, country_iso2: "CH", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Heidelberg Materials AG", gleif_query: "Heidelberg Materials", ticker: "HEI.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: true}
+  - {name: "CRH plc", gleif_query: "CRH public limited company", ticker: "CRH", cik: "0000849395", country_iso2: "IE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Vulcan Materials Company", gleif_query: "Vulcan Materials Company", ticker: "VMC", cik: "0001396009", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Martin Marietta Materials, Inc.", gleif_query: "Martin Marietta Materials", ticker: "MLM", cik: "0000916075", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Compagnie de Saint-Gobain S.A.", gleif_query: "Compagnie de Saint-Gobain", ticker: "SGO.PA", cik: null, country_iso2: "FR", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Buzzi S.p.A.", gleif_query: "Buzzi", ticker: "BZU.MI", cik: null, country_iso2: "IT", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Taiheiyo Cement Corporation", gleif_query: "Taiheiyo Cement", ticker: "5233.T", cik: null, country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: false}
+  - {name: "CEMEX, S.A.B. de C.V.", gleif_query: "CEMEX", ticker: "CX", cik: "0001076378", country_iso2: "MX", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: true, sbti_validated: true}
+  - {name: "UltraTech Cement Limited", gleif_query: "UltraTech Cement", ticker: "ULTRACEMCO.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: true}
+  - {name: "Anhui Conch Cement Company Limited", gleif_query: "Anhui Conch Cement", ticker: "0914.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Shree Cement Limited", gleif_query: "Shree Cement", ticker: "SHREECEM.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Cement & Non-Metallic Minerals", mrio_sector_idx: 2, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 3: Oil, Gas & Refining (B06) ====================
+  - {name: "Exxon Mobil Corporation", gleif_query: "Exxon Mobil Corporation", ticker: "XOM", cik: "0000034088", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Shell plc", gleif_query: "Shell plc", ticker: "SHEL", cik: "0001306965", country_iso2: "GB", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "TotalEnergies SE", gleif_query: "TotalEnergies SE", ticker: "TTE", cik: "0000879764", country_iso2: "FR", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Equinor ASA", gleif_query: "Equinor ASA", ticker: "EQNR", cik: "0001140625", country_iso2: "NO", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Chevron Corporation", gleif_query: "Chevron Corporation", ticker: "CVX", cik: "0000093410", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "BP p.l.c.", gleif_query: "BP p.l.c.", ticker: "BP", cik: "0000313807", country_iso2: "GB", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Eni S.p.A.", gleif_query: "Eni S.p.A.", ticker: "E", cik: "0001002242", country_iso2: "IT", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "ConocoPhillips", gleif_query: "ConocoPhillips", ticker: "COP", cik: "0001163165", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Petroleo Brasileiro S.A. - Petrobras", gleif_query: "Petroleo Brasileiro", ticker: "PBR", cik: "0001119639", country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Reliance Industries Limited", gleif_query: "Reliance Industries Limited", ticker: "RELIANCE.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: false, sbti_validated: false}
+  - {name: "PetroChina Company Limited", gleif_query: "PetroChina", ticker: "0857.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Oil and Natural Gas Corporation Limited", gleif_query: "Oil and Natural Gas Corporation", ticker: "ONGC.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Oil, Gas & Refining", mrio_sector_idx: 3, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 4: Chemicals & Fertilizers (C20) ====================
+  - {name: "BASF SE", gleif_query: "BASF SE", ticker: "BAS.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Dow Inc.", gleif_query: "Dow Inc.", ticker: "DOW", cik: "0001751788", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Yara International ASA", gleif_query: "Yara International", ticker: "YAR.OL", cik: null, country_iso2: "NO", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Air Liquide S.A.", gleif_query: "L'Air Liquide", ticker: "AI.PA", cik: null, country_iso2: "FR", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Linde plc", gleif_query: "Linde plc", ticker: "LIN", cik: "0001707925", country_iso2: "IE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: true}
+  - {name: "LyondellBasell Industries N.V.", gleif_query: "LyondellBasell", ticker: "LYB", cik: "0001489393", country_iso2: "NL", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Nutrien Ltd.", gleif_query: "Nutrien Ltd.", ticker: "NTR", cik: "0001725964", country_iso2: "CA", region_group: "Global North", macro_region: "NA", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Shin-Etsu Chemical Co., Ltd.", gleif_query: "Shin-Etsu Chemical", ticker: "4063.T", cik: null, country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Sasol Limited", gleif_query: "Sasol Limited", ticker: "SSL", cik: "0001164131", country_iso2: "ZA", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Saudi Basic Industries Corporation (SABIC)", gleif_query: "Saudi Basic Industries", ticker: "2010.SR", cik: null, country_iso2: "SA", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: false, sbti_validated: false}
+  - {name: "UPL Limited", gleif_query: "UPL Limited", ticker: "UPL.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Braskem S.A.", gleif_query: "Braskem S.A.", ticker: "BAK", cik: "0001071438", country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Chemicals & Fertilizers", mrio_sector_idx: 4, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 5: Automotive & Heavy Machinery (C29) ====================
+  - {name: "Toyota Motor Corporation", gleif_query: "Toyota Motor Corporation", ticker: "TM", cik: "0001094517", country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Volkswagen AG", gleif_query: "Volkswagen Aktiengesellschaft", ticker: "VOW3.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Ford Motor Company", gleif_query: "Ford Motor Company", ticker: "F", cik: "0000037996", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Volvo AB", gleif_query: "Aktiebolaget Volvo", ticker: "VOLV-B.ST", cik: null, country_iso2: "SE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: true}
+  - {name: "General Motors Company", gleif_query: "General Motors Company", ticker: "GM", cik: "0001467858", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Bayerische Motoren Werke AG", gleif_query: "Bayerische Motoren Werke", ticker: "BMW.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Caterpillar Inc.", gleif_query: "Caterpillar Inc.", ticker: "CAT", cik: "0000018230", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Hyundai Motor Company", gleif_query: "Hyundai Motor", ticker: "005380.KS", cik: null, country_iso2: "KR", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: false}
+  - {name: "BYD Company Limited", gleif_query: "BYD Company", ticker: "1211.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Mahindra & Mahindra Limited", gleif_query: "Mahindra & Mahindra", ticker: "M&M.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: true}
+  - {name: "Maruti Suzuki India Limited", gleif_query: "Maruti Suzuki India", ticker: "MARUTI.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Geely Automobile Holdings Limited", gleif_query: "Geely Automobile", ticker: "0175.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Automotive & Heavy Machinery", mrio_sector_idx: 5, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 6: Maritime, Aviation & Logistics (H50) ====================
+  - {name: "A.P. Moller - Maersk A/S", gleif_query: "A.P. Moller - Maersk", ticker: "MAERSK-B.CO", cik: null, country_iso2: "DK", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: true}
+  - {name: "FedEx Corporation", gleif_query: "FedEx Corporation", ticker: "FDX", cik: "0001048911", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Deutsche Lufthansa AG", gleif_query: "Deutsche Lufthansa", ticker: "LHA.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: true}
+  - {name: "United Parcel Service, Inc.", gleif_query: "United Parcel Service", ticker: "UPS", cik: "0001090727", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Deutsche Post AG (DHL Group)", gleif_query: "Deutsche Post AG", ticker: "DHL.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Ryanair Holdings plc", gleif_query: "Ryanair Holdings", ticker: "RYAAY", cik: "0001038683", country_iso2: "IE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Delta Air Lines, Inc.", gleif_query: "Delta Air Lines", ticker: "DAL", cik: "0000027904", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: true, sbti_validated: false}
+  - {name: "Nippon Yusen Kabushiki Kaisha", gleif_query: "Nippon Yusen Kabushiki Kaisha", ticker: "9101.T", cik: null, country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: false, sbti_validated: true}
+  - {name: "COSCO SHIPPING Holdings Co., Ltd.", gleif_query: "COSCO SHIPPING Holdings", ticker: "1919.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Rumo S.A.", gleif_query: "Rumo S.A.", ticker: "RAIL3.SA", cik: null, country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: false, sbti_validated: false}
+  - {name: "InterGlobe Aviation Limited", gleif_query: "InterGlobe Aviation", ticker: "INDIGO.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Container Corporation of India Limited", gleif_query: "Container Corporation of India", ticker: "CONCOR.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Maritime, Aviation & Logistics", mrio_sector_idx: 6, reg_shock_2023: false, sbti_validated: false}
+
+  # ==================== Sector 7: Electronics & Cloud Infrastructure (C26) ====================
+  - {name: "ASML Holding N.V.", gleif_query: "ASML Holding", ticker: "ASML", cik: "0000937966", country_iso2: "NL", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Microsoft Corporation", gleif_query: "Microsoft Corporation", ticker: "MSFT", cik: "0000789019", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Samsung Electronics Co., Ltd.", gleif_query: "Samsung Electronics", ticker: "005930.KS", cik: null, country_iso2: "KR", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Siemens Aktiengesellschaft", gleif_query: "Siemens Aktiengesellschaft", ticker: "SIE.DE", cik: null, country_iso2: "DE", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Alphabet Inc.", gleif_query: "Alphabet Inc.", ticker: "GOOGL", cik: "0001652044", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Intel Corporation", gleif_query: "Intel Corporation", ticker: "INTC", cik: "0000050863", country_iso2: "US", region_group: "Global North", macro_region: "NA", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Schneider Electric SE", gleif_query: "Schneider Electric SE", ticker: "SU.PA", cik: null, country_iso2: "FR", region_group: "Global North", macro_region: "EU_UK", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: true, sbti_validated: true}
+  - {name: "Sony Group Corporation", gleif_query: "Sony Group Corporation", ticker: "6758.T", cik: "0000313838", country_iso2: "JP", region_group: "Global North", macro_region: "DEV_APAC", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: true}
+  - {name: "Infosys Limited", gleif_query: "Infosys Limited", ticker: "INFY", cik: "0001067491", country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: true}
+  - {name: "WEG S.A.", gleif_query: "WEG S.A.", ticker: "WEGE3.SA", cik: null, country_iso2: "BR", region_group: "Global South", macro_region: "ROW_GS", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: false}
+  - {name: "Tata Consultancy Services Limited", gleif_query: "Tata Consultancy Services", ticker: "TCS.NS", cik: null, country_iso2: "IN", region_group: "Global South", macro_region: "IND_SA", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: true}
+  - {name: "Lenovo Group Limited", gleif_query: "Lenovo Group Limited", ticker: "0992.HK", cik: null, country_iso2: "CN", region_group: "Global South", macro_region: "CHN", mrio_sector: "Electronics & Cloud Infrastructure", mrio_sector_idx: 7, reg_shock_2023: false, sbti_validated: true}
