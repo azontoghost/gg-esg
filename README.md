@@ -1,6 +1,9 @@
 # Global Ground-Truth ESG (GG-ESG) Suite
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24925570.svg)](https://doi.org/10.5281/zenodo.24925570)
+
 **Repository:** [https://github.com/azontoghost/gg-esg](https://github.com/azontoghost/gg-esg)  
+**Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24925570](https://doi.org/10.5281/zenodo.24925570) (Concept DOI: [10.5281/zenodo.24925569](https://doi.org/10.5281/zenodo.24925569))  
 **Target Venue:** *One Earth* (Cell Press — Original Research Article)
 
 Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, econometric pipeline, interactive research workbench, and publication figure generator built around five frontier ESG modeling paradigms targeting *One Earth* (Cell Press):
@@ -35,3 +38,16 @@ Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, 
 ## Author & Citation
 
 - **Samuel Asumadu Sarkodie** (Corresponding Author & Lead Contact, Independent Researcher) — [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com) · ORCID: [0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
+
+```bibtex
+@software{sarkodie_2026_24925570,
+  author       = {Sarkodie, Samuel Asumadu},
+  title        = {Global Ground-Truth ESG (GG-ESG): Open-Access Polyglot Econometric Suite and Research Workbench},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24925570},
+  url          = {https://doi.org/10.5281/zenodo.24925570}
+}
+```

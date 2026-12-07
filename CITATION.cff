@@ -8,7 +8,16 @@ authors:
     email: "asumadusarkodiesamuel@yahoo.com"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0000-0001-5035-5983"
+doi: "10.5281/zenodo.24925570"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24925570"
+    description: "Zenodo archive for version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24925569"
+    description: "Zenodo concept DOI representing all versions"
 repository-code: "https://github.com/azontoghost/gg-esg"
+url: "https://zenodo.org/records/24925570"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-07"
