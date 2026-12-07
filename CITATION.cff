@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Global Ground-Truth ESG (GG-ESG): Open-Access Polyglot Econometric Suite and Research Workbench"
+message: "If you use this software or econometric pipeline, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Sarkodie"
+    given-names: "Samuel Asumadu"
+    email: "asumadusarkodiesamuel@yahoo.com"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0001-5035-5983"
+repository-code: "https://github.com/azontoghost/gg-esg"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords:
+  - ESG
+  - greenwashing
+  - Climate TRACE
+  - GLEIF
+  - multi-regional input-output
+  - Scope 3 emissions
+  - stochastic frontier analysis
+  - EU CBAM
+  - sustainable finance

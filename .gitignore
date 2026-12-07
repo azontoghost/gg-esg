@@ -43,3 +43,4 @@ __pycache__/
 *.pyc
 workbench/node_modules/
 workbench/dist/
+workbench/public/assets/aistudio/

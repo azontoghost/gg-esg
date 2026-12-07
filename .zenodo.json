@@ -1,0 +1,32 @@
+{
+  "title": "Global Ground-Truth ESG (GG-ESG): Open-Access Polyglot Econometric Suite and Research Workbench",
+  "description": "Open-source Python, R, and Stata empirical pipeline and React/TypeScript research workbench linking facility-level satellite emissions telemetry (Climate TRACE v6), GLEIF Level 1/2 corporate ownership trees, a regionalized 48-node MRIO Scope 3 contagion network, hierarchical Student-t Bayesian missingness imputation, Battese-Coelli stochastic frontier efficiency, and quarterly SEC/TCFD Say-Do gap analytics.",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Sarkodie, Samuel Asumadu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0001-5035-5983"
+    }
+  ],
+  "keywords": [
+    "ESG",
+    "greenwashing",
+    "Climate TRACE",
+    "GLEIF",
+    "multi-regional input-output",
+    "Scope 3 emissions",
+    "stochastic frontier analysis",
+    "EU CBAM",
+    "sustainable finance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/azontoghost/gg-esg",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
