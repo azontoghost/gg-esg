@@ -4,7 +4,6 @@
 
 **Repository:** [https://github.com/azontoghost/gg-esg](https://github.com/azontoghost/gg-esg)  
 **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24925570](https://doi.org/10.5281/zenodo.24925570) (Concept DOI: [10.5281/zenodo.24925569](https://doi.org/10.5281/zenodo.24925569))  
-**Target Venue:** *One Earth* (Cell Press — Original Research Article)
 
 Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, econometric pipeline, interactive research workbench, and publication figure generator built around five frontier ESG modeling paradigms targeting *One Earth* (Cell Press):
 
@@ -21,7 +20,6 @@ Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, 
 - `src/r/` — Stage 2 48-node sparse MRIO Leontief inversion, PageRank contagion centrality, 4-chain hierarchical Student-$t$ Gibbs imputation, and `fixest` cross-checks.
 - `src/stata/` — Stage 3 `reghdfe` high-dimensional fixed-effects, dynamic event study, and `sfpanel` BC95 eco-social stochastic frontier estimation.
 - `workbench/` — Code-split, light-first React + TypeScript empirical explorer featuring Referees/Exec mode switching, EU CBAM basket exposure simulation, facility OpenStreetMap verification links, Zero-Friction Data Access Snippets (DuckDB, R, Stata, BibTeX), and embedded manuscript dossier preview.
-- `paper/` — *One Earth* manuscript, cover letter, and BibTeX references (`one_earth_manuscript.pdf`, `one_earth_cover_letter.pdf`).
 - `tests/` — Automated `pytest` suite verifying data schemas, accounting conservation, 48-node MRIO variation, Bayesian uncertainty invariants, workbench code-splitting, compiled PDFs, and repository hygiene.
 - `.github/workflows/` — Quarterly automated verification CI workflow (`ci_refresh.yml`).
 
