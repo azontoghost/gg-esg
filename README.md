@@ -16,7 +16,7 @@ Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, 
 ## Project Structure
 
 - `config/params.yaml` — Scaled 96-firm global equity universe (12 per sector across 8 ISIC/MRIO sectors; 6 macro-regions), linkage thresholds, and MCMC hyperparameters.
-- `src/python/` — Stage 0 open-access harvester (GLEIF, Climate TRACE, SEC EDGAR, Yahoo Finance), Stage 1 DuckDB + Splink 5 entity resolution, Stage 4 causal multiverse/IV/DML/SBTi validation, Stage 5 workbench exporter, and Stage 6 Equal Earth 300 DPI *One Earth* Graphical Abstract + 5 figure generator.
+- `src/python/` — Stage 0 open-access harvester (GLEIF, Climate TRACE, SEC EDGAR, Yahoo Finance), Stage 1 DuckDB + Splink 5 entity resolution, Stage 4 causal multiverse/IV/DML/SBTi validation, Stage 5 workbench exporter, and Stage 6 Equal Earth 300 DPI Graphical Abstract + 5 figure generator.
 - `src/r/` — Stage 2 48-node sparse MRIO Leontief inversion, PageRank contagion centrality, 4-chain hierarchical Student-$t$ Gibbs imputation, and `fixest` cross-checks.
 - `src/stata/` — Stage 3 `reghdfe` high-dimensional fixed-effects, dynamic event study, and `sfpanel` BC95 eco-social stochastic frontier estimation.
 - `workbench/` — Code-split, light-first React + TypeScript empirical explorer featuring Referees/Exec mode switching, EU CBAM basket exposure simulation, facility OpenStreetMap verification links, Zero-Friction Data Access Snippets (DuckDB, R, Stata, BibTeX), and embedded manuscript dossier preview.
