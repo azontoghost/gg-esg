@@ -5,7 +5,7 @@
 **Repository:** [https://github.com/azontoghost/gg-esg](https://github.com/azontoghost/gg-esg)  
 **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24925570](https://doi.org/10.5281/zenodo.24925570) (Concept DOI: [10.5281/zenodo.24925569](https://doi.org/10.5281/zenodo.24925569))  
 
-Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, econometric pipeline, interactive research workbench, and publication figure generator built around five frontier ESG modeling paradigms targeting *One Earth* (Cell Press):
+Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, econometric pipeline, interactive research workbench, and publication figure generator built around five frontier ESG modeling paradigms:
 
 1. **Biophysical Ground-Truth ESG & The Greenwashing Wedge ($\Delta_{\mathrm{GW}}$)** — linking 5,339 Climate TRACE v6 physical facilities to 2,522 GLEIF Level 1 / 2,389 Level 2 legal entity trees via DuckDB and Splink 5 probabilistic record linkage across 94 resolved global corporations (564 firm-years, conservation error $= 1.48 \times 10^{-16}$).
 2. **Regionalized Supply-Chain ESG Contagion (Network Double Materiality)** — solving a 48-node (6 macro-regions $\times$ 8 ISIC sectors) sparse Leontief inverse matrix and asset-location-weighted directed PageRank contagion centrality in R (`Matrix` + `igraph`).
