@@ -18,7 +18,7 @@ identifiers:
     description: "Zenodo concept DOI representing all versions"
 repository-code: "https://github.com/azontoghost/gg-esg"
 url: "https://zenodo.org/records/24925570"
-license: MIT
+license: AGPL-3.0-or-later
 version: "1.0.0"
 date-released: "2026-12-07"
 keywords:
