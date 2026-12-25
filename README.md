@@ -35,7 +35,7 @@ Open-access, reproducible polyglot (**Python + R + Stata**) empirical databank, 
 
 ## Author & Citation
 
-- **Samuel Asumadu Sarkodie** (Corresponding Author & Lead Contact, Independent Researcher) — [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com) · ORCID: [0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
+- **Samuel Asumadu Sarkodie** (Corresponding Author & Lead Contact, El99Link Research and Technologies LTD, Kumasi, Ghana) — [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com) · ORCID: [0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
 
 ```bibtex
 @software{sarkodie_2026_24925570,
